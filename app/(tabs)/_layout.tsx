@@ -1,33 +1,40 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+// src/app/(tabs)/_layout.tsx
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
+import { Icon } from "react-native-paper";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarActiveTintColor: "#2563EB",
+      }}
+    >
       <Tabs.Screen
-        name="index"
+        name="users"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Пользователи",
+          tabBarIcon: ({ color, size }) => (
+            <Icon
+              source="account-group"
+              color={color}
+              size={size}
+            />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="tasks"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Задачи",
+          tabBarIcon: ({ color, size }) => (
+            <Icon
+              source="clipboard-text-outline"
+              color={color}
+              size={size}
+            />
+          ),
         }}
       />
     </Tabs>
